@@ -58,13 +58,19 @@ test("the website uses app visual language without app-only navigation or Holida
   assert.ok(home.includes('href="/start"'));
 });
 
-test("wheel links wrap the official icons and labels and support focus feedback",()=>{
+test("wheel buttons preview canonical stories without navigating until the explicit profile link",()=>{
   const wheel=readFileSync(new URL('../components/website/StoryWheelExplorer.tsx',import.meta.url),'utf8');
   assert.ok(wheel.startsWith('"use client";'));
-  assert.ok(wheel.includes('onFocus={() => setActive(index)}'));
-  assert.ok(wheel.includes('onMouseEnter={() => setActive(index)}'));
+  assert.ok(!wheel.includes('onFocus='), 'Focus must not change the selected story');
+  assert.ok(!wheel.includes('onMouseEnter='), 'Hover must not change the selected story');
   assert.ok(wheel.includes('<foreignObject'));
   assert.ok(wheel.includes('aria-live="polite"'));
+  assert.ok(wheel.includes('role="button"'));
+  assert.ok(wheel.includes('onClick={() => setActive(index)}'));
+  assert.ok(wheel.includes("event.key==='Enter'||event.key===' '"));
+  assert.ok(wheel.includes('selected.trueStory'));
+  assert.ok(wheel.includes('selected.practice'));
+  assert.ok(wheel.includes('href={`/story-types/${selected.slug}`}'));
   assert.ok(!wheel.includes('@/lib/website'), 'Do not bundle canonical profile data for hover effects');
   assert.ok(publicStories.every(story=>story.ink==='#ffffff'));
   assert.equal(storyFromSlug('waymaker')?.label,'WayMaker');
