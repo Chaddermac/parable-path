@@ -10,7 +10,7 @@ export function SiteHeader({ experience = "formation" }: { experience?: "popular
   const close = () => setOpen(false);
   return <header className="website-header"><div className="shell website-header-row">
     <Link href="/" aria-label="ParablePath home" onClick={close} className="website-brand">
-      <Image src="/parablepath-full-logo.png" alt="" width={235} height={100} priority sizes="180px" />
+      <Image src="/brand/parablepath-glass-wordmark.webp" alt="" width={1080} height={360} priority sizes="(max-width:450px) 205px, 270px" />
     </Link>
     <nav className="website-desktop-nav" aria-label="Main navigation">{siteNavigation.map(([href, label]) => <Link key={href} href={href} aria-current={pathname.startsWith(href) ? "page" : undefined}>{label}</Link>)}</nav>
     <div className="website-header-actions"><a className="website-app-link" href={appUrl}>Open the app ↗</a><Link className="button-primary website-header-cta" href={experience === "popular" ? "/fun/assessment" : "/start"}>Take the assessment <span aria-hidden="true">→</span></Link></div>
