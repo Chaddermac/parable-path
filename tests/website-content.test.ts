@@ -59,6 +59,8 @@ test("the website uses app visual language without app-only navigation or Holida
 });
 
 test("wheel buttons preview canonical stories without navigating until the explicit profile link",()=>{
+  const css=readFileSync(new URL('../app/website.css',import.meta.url),'utf8');
+  assert.ok(css.includes('transform:translateY(-1.5px) scale(1.04)'), 'Wheel hover lift and enlargement are reduced by 50%');
   const wheel=readFileSync(new URL('../components/website/StoryWheelExplorer.tsx',import.meta.url),'utf8');
   assert.ok(wheel.startsWith('"use client";'));
   assert.ok(!wheel.includes('onFocus='), 'Focus must not change the selected story');

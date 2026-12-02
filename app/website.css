@@ -46,7 +46,7 @@ body.experience-formation:not(:has(.holiday-shell)) { background-image:none; }
 .website-wheel-story:hover path,.website-wheel-story.is-active path { filter:brightness(.88); stroke-width:5px; }
 .website-wheel-story foreignObject { overflow:visible; pointer-events:none; }
 .website-wheel-story .website-story-symbol { transition:transform .18s; }
-.website-wheel-story:hover .website-story-symbol,.website-wheel-story:focus-visible .website-story-symbol { transform:translateY(-3px) scale(1.08); }
+.website-wheel-story:hover .website-story-symbol,.website-wheel-story:focus-visible .website-story-symbol { transform:translateY(-1.5px) scale(1.04); }
 .website-wheel-story:focus-visible { outline:none; }
 .website-wheel-story:focus-visible path { stroke:var(--website-navy); stroke-width:5px; }
 .website-wheel-center { position:absolute; inset:34.5%; border-radius:50%; display:flex; align-items:center; justify-content:center; }
