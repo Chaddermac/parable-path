@@ -69,3 +69,13 @@ test("wheel links wrap the official icons and labels and support focus feedback"
   assert.ok(publicStories.every(story=>story.ink==='#ffffff'));
   assert.equal(storyFromSlug('waymaker')?.label,'WayMaker');
 });
+
+test("the denser website layout uses the supplied full header logo",()=>{
+  const header=readFileSync(new URL('../components/SiteHeader.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../app/website.css',import.meta.url),'utf8');
+  assert.ok(header.includes('/brand/parablepath-glass-wordmark.webp'));
+  assert.ok(!header.includes('className="website-wordmark"'));
+  assert.ok(css.includes('max-width:550px'));
+  assert.ok(css.includes('padding-top:52px; padding-bottom:52px'));
+  assert.ok(css.includes('.website-hero-background::before'));
+});

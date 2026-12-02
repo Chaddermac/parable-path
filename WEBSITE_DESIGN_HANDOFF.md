@@ -11,6 +11,10 @@ Reference: the user's current ParablePath app screenshots. Adapted as a public e
 
 Follow-up: hero typography is 84–88px on larger desktops and 50–72px on phones/tablets, with larger lead, navigation and reading text. The wheel's SVG links own the segments, original artwork and labels together; hover/focus feedback, icon lift, descriptive hints and Enter activation are supported. Reduced-motion preferences retain the existing global transition override. Brand spelling WayMaker is retained on wheel labels; canonical route slugs are unchanged.
 
-Verification: 61 automated tests, production build and typecheck; 28 read-only route smoke checks; desktop, 390px and 320px browser review; working menu and wheel-to-story navigation, all eight icon hit areas resolve correctly, keyboard feedback and Enter navigation tested, no observed horizontal overflow or browser console errors.
+Density pass: desktop hero padding reduced to 32/36px and regular sections to 52px; section headings scale to 54px, discovery titles to 28px, and their icons to 86px. The wheel scales to 550px. A low-opacity compass watermark, pale teal hero gradient, blue journey panel and pale blue reflection backdrop add hierarchy. Reflection typography and icon are enlarged, and column gaps are reduced.
+
+The full supplied `ParablePath Glass Maze Logo.png` is the header brand, without a separately typeset replacement wordmark. Its original transparency is preserved in an optimized 1080×360 WebP derivative. The source in Downloads is untouched. Original typology icons and wheel-center logo remain unchanged.
+
+Verification: 62 automated tests, production build and typecheck; 28 read-only route smoke checks; desktop, 390px and 320px browser review; working menu and wheel-to-story navigation, all eight icon hit areas resolve correctly, keyboard feedback and Enter navigation tested, no observed horizontal overflow or browser console errors.
 
 This branch is for review. Production release is a separate action after approval.
