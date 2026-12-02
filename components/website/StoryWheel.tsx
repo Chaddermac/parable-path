@@ -11,10 +11,10 @@ function sector(index: number) {
 export function StoryWheel() {
   return <div className="website-wheel" aria-label="Explore the eight ParablePath stories">
     <svg viewBox="0 0 480 480" className="website-wheel-segments" role="group" aria-label="Story Wheel">
-      {storyLinks.map((story, index) => <Link href={`/story-types/${story.slug}`} key={story.room} aria-label={`Explore the ${story.label} story`}><path d={sector(index)} fill={story.field} stroke="#fffaf2" strokeWidth="3" /></Link>)}
-      <circle cx="240" cy="240" r="78" fill="#fffaf2" stroke="#062c6615" />
+      {storyLinks.map((story, index) => <Link href={`/story-types/${story.slug}`} key={story.room} aria-label={`Explore the ${story.label} story`}><path d={sector(index)} fill={story.field} stroke="#ffffff" strokeWidth="3" /></Link>)}
+      <circle cx="240" cy="240" r="78" fill="#ffffff" stroke="#062c6615" />
     </svg>
     <Link href="/story-types" className="website-wheel-center" aria-label="Explore all eight stories"><Image src="/parablepath-logo.png" alt="" width={150} height={150} /></Link>
-    {storyLinks.map((story, index) => { const pos = point(-90 + index * 45, 150); return <div key={story.room} className="website-wheel-unit" aria-hidden="true" style={{ left: `${pos.x / 480 * 100}%`, top: `${pos.y / 480 * 100}%` }}><StorySymbol room={story.room} decorative /><span>{story.label}</span></div>; })}
+    {storyLinks.map((story, index) => { const pos = point(-90 + index * 45, 150); return <div key={story.room} className="website-wheel-unit" aria-hidden="true" style={{ color:story.ink, left: `${pos.x / 480 * 100}%`, top: `${pos.y / 480 * 100}%` }}><StorySymbol room={story.room} decorative /><span>{story.label}</span></div>; })}
   </div>;
 }

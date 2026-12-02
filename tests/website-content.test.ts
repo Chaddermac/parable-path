@@ -26,19 +26,34 @@ test("all exact app medallion crops stay within the supplied artwork",()=>{
   for(const {crop:[x,y,size]} of publicStories){ assert.ok(x>=0&&y>=0&&size>0); assert.ok(x+size<=width&&y+size<=height); }
 });
 
-test("vibrant wheel colors keep navy labels readable, including the darker hover state", () => {
-  function luminance(hex: string, brightness = 1) {
+test("app-inspired story colors keep their paired labels readable, including hover and curved overlays", () => {
+  function luminance(hex: string, brightness = 1, overlay = 0) {
     const channels = hex.slice(1).match(/../g)!.map(channel => {
-      const value = parseInt(channel, 16) / 255 * brightness;
+      const value = (parseInt(channel, 16) / 255 * (1-overlay) + overlay) * brightness;
       return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
     });
     return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
   }
-  const navy = luminance("#062c66");
   for (const story of publicStories) {
     for (const brightness of [1, 0.94]) {
-      const contrast = (luminance(story.field, brightness) + 0.05) / (navy + 0.05);
-      assert.ok(contrast >= 4.5, `${story.label} label contrast: ${contrast.toFixed(2)}:1`);
+      for(const overlay of [0,18/255]){
+        const field = luminance(story.field, brightness, overlay), ink = luminance(story.ink);
+        const contrast = (Math.max(field,ink) + 0.05) / (Math.min(field,ink) + 0.05);
+        assert.ok(contrast >= 4.5, `${story.label} label contrast: ${contrast.toFixed(2)}:1`);
+      }
     }
   }
+});
+
+test("the website uses app visual language without app-only navigation or Holiday changes",()=>{
+  const css=readFileSync(new URL('../app/website.css',import.meta.url),'utf8');
+  const header=readFileSync(new URL('../components/SiteHeader.tsx',import.meta.url),'utf8');
+  const home=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
+  assert.ok(css.includes('--website-cream:#ffffff'));
+  assert.ok(css.includes('.website-color-card::before'));
+  assert.ok(header.includes('website-desktop-nav'));
+  assert.ok(!header.includes('bottom-tabs'));
+  assert.ok(home.includes('Live your'));
+  assert.ok(home.includes('Your result is an invitation, not a label.'));
+  assert.ok(home.includes('href="/start"'));
 });
