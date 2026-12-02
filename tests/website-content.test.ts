@@ -57,3 +57,15 @@ test("the website uses app visual language without app-only navigation or Holida
   assert.ok(home.includes('Your result is an invitation, not a label.'));
   assert.ok(home.includes('href="/start"'));
 });
+
+test("wheel links wrap the official icons and labels and support focus feedback",()=>{
+  const wheel=readFileSync(new URL('../components/website/StoryWheelExplorer.tsx',import.meta.url),'utf8');
+  assert.ok(wheel.startsWith('"use client";'));
+  assert.ok(wheel.includes('onFocus={() => setActive(index)}'));
+  assert.ok(wheel.includes('onMouseEnter={() => setActive(index)}'));
+  assert.ok(wheel.includes('<foreignObject'));
+  assert.ok(wheel.includes('aria-live="polite"'));
+  assert.ok(!wheel.includes('@/lib/website'), 'Do not bundle canonical profile data for hover effects');
+  assert.ok(publicStories.every(story=>story.ink==='#ffffff'));
+  assert.equal(storyFromSlug('waymaker')?.label,'WayMaker');
+});

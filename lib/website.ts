@@ -9,8 +9,8 @@ export const storyLinks = [
   { room: "stalled", slug: "mentor", label: "Mentor", field: "#1c397e", ink: "#ffffff", crop: [1034, 800, 103] },
   { room: "settling", slug: "innovator", label: "Innovator", field: "#3f2b72", ink: "#ffffff", crop: [432, 987, 77] },
   { room: "scarcity", slug: "multiplier", label: "Multiplier", field: "#9c203c", ink: "#ffffff", crop: [113, 800, 104] },
-  { room: "delay", slug: "waymaker", label: "Waymaker", field: "#bd430b", ink: "#ffffff", crop: [68, 512, 104] },
-  { room: "distraction", slug: "awakener", label: "Awakener", field: "#e19400", ink: "#062c66", crop: [138, 232, 100] },
+  { room: "delay", slug: "waymaker", label: "WayMaker", field: "#bd430b", ink: "#ffffff", crop: [68, 512, 104] },
+  { room: "distraction", slug: "awakener", label: "Awakener", field: "#906000", ink: "#ffffff", crop: [138, 232, 100] },
 ] as const;
 export function websiteStory(room: RoomId) { return storyLinks.find((story) => story.room === room)!; }
 export function storyFromSlug(slug: string) { return storyLinks.find((story) => story.slug === slug); }
