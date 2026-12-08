@@ -1,4 +1,4 @@
-import { holidayCardPath } from "@/lib/holiday/card-formats";
+import { holidayCardPath, holidayLinkPreviewPath } from "@/lib/holiday/card-formats";
 import type { CSSProperties } from "react";
 import { holidayArtwork } from "@/lib/holiday/artwork";
 import { ResultCardScene } from "@/components/holiday/ResultCardScene";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!leaders) return { title: "Holiday story unavailable", robots: { index: false } };
   const title = `${count !== null && count < 12 ? "A story to explore: " : ""}${leaders.map(p => holidayResults[p].name).join(" + ")}`;
   const url = `https://parablepath.com/holidayedition/results/${story}${count !== null && count < 12 ? `?responses=${count}` : ""}`;
-  return { title: `${title} | ParablePath Holiday Edition`, description: "A playful holiday reflection. Discover your own holiday story in 16 questions.", alternates: { canonical: url }, openGraph: { title, url, description: "What’s your holiday story? Take the ParablePath Holiday Edition.", images: [{ url: `https://parablepath.com${holidayCardPath(story,{tentative:count !== null && count < 12})}`, width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", title, images: [`https://parablepath.com${holidayCardPath(story,{tentative:count !== null && count < 12})}`] } };
+  return { title: `${title} | ParablePath Holiday Edition`, description: "A playful holiday reflection. Discover your own holiday story in 16 questions.", alternates: { canonical: url }, openGraph: { title, url, description: "What’s your holiday story? Take the ParablePath Holiday Edition.", images: [{ url: `https://parablepath.com${holidayLinkPreviewPath(story,count !== null && count < 12)}`, width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", title, images: [`https://parablepath.com${holidayLinkPreviewPath(story,count !== null && count < 12)}`] } };
 }
 export default async function HolidayResultPage({ params, searchParams }: Props) {
   const { story } = await params;

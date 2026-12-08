@@ -1,5 +1,5 @@
 "use client";
-import { holidayCardFormats, holidayCardPath, effectiveCardMode, type HolidayCardFormat, type HolidayCardMode } from "@/lib/holiday/card-formats";
+import { holidayCardFormats, holidayCardPath, holidaySharedResultUrl, effectiveCardMode, type HolidayCardFormat, type HolidayCardMode } from "@/lib/holiday/card-formats";
 import { useEffect, useRef, useState } from "react";
 import { HolidayAppCTA } from "./HolidayEngagement";
 import { holidayShareHooks } from "@/lib/holiday/share-copy";
@@ -20,7 +20,7 @@ export function HolidayActions({ names, path, story, tentative = false }: { name
   const exportEvent = { story, format, card_mode:mode };
   const sharing = useRef(false);
   async function copy() {
-    const url = new URL(path, window.location.origin).href;
+    const url = holidaySharedResultUrl(path, window.location.origin);
     try { await navigator.clipboard.writeText(url); setStatus("Link copied. Ready to share!"); trackHoliday("copy_link", exportEvent); }
     catch { setManual(url); setStatus("Copy the link below to share your story."); }
   }
@@ -29,7 +29,7 @@ export function HolidayActions({ names, path, story, tentative = false }: { name
     sharing.current = true;
     try {
       if (navigator.share) {
-        await navigator.share({ title: "My ParablePath Holiday Story", text: names.includes(" + ") ? `${names}. More than one story may fit. What’s yours?` : `${names}. ${holidayShareHooks[story]} What’s your holiday story?`, url: new URL(path, window.location.origin).href });
+        await navigator.share({ title: "My ParablePath Holiday Story", text: names.includes(" + ") ? `${names}. More than one story may fit. What’s yours?` : `${names}. ${holidayShareHooks[story]} What’s your holiday story?`, url: holidaySharedResultUrl(path, window.location.origin) });
         trackHoliday("share", exportEvent); setStatus("Your story is ready to spread some cheer.");
       } else await copy();
     } catch (error) { if (!(error instanceof Error && error.name === "AbortError")) await copy(); }
