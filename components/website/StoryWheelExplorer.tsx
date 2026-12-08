@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 const point = (angle: number, radius: number) => ({ x: 240 + Math.cos(angle * Math.PI / 180) * radius, y: 240 + Math.sin(angle * Math.PI / 180) * radius });
@@ -16,9 +16,10 @@ export function StoryWheelExplorer({stories,symbols}:{stories:ReadonlyArray<{roo
     <svg viewBox="0 0 480 480" className="website-wheel-segments" role="group" aria-label="Story Wheel">
       {stories.map((story, index) => {
         const pos = point(-90 + index * 45, 150);
+        const offset = point(-90 + index * 45, 8);
         return <g key={story.room} role="button" tabIndex={0} aria-pressed={active === index} aria-controls={panelId} className={`website-wheel-story${active === index ? " is-active" : ""}`} onClick={() => setActive(index)} onKeyDown={(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setActive(index);}}} aria-label={`Preview the ${story.label} story`}>
           <title>{`${story.label} · ${story.storyName} Story. Select to preview.`}</title>
-          <path d={sector(index)} fill={story.field} stroke="#ffffff" strokeWidth="3" />
+          <path d={sector(index)} fill={story.field} stroke="#ffffff" strokeWidth="3" style={{'--wheel-x': `${(offset.x-240).toFixed(3)}px`, '--wheel-y': `${(offset.y-240).toFixed(3)}px`} as CSSProperties} />
           <foreignObject x={pos.x-57} y={pos.y-42} width="114" height="92" aria-hidden="true"><div className="website-wheel-unit" style={{color:story.ink}}>{symbols[index]}<span>{story.label}</span></div></foreignObject>
         </g>;
       })}

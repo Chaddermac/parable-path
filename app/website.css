@@ -42,11 +42,11 @@ body.experience-formation:not(:has(.holiday-shell)) { background-image:none; }
 .website-wheel { width:100%; max-width:550px; aspect-ratio:1; margin:0 auto; position:relative; container-type:inline-size; }
 .website-wheel-segments { width:100%; height:100%; display:block; }
 .website-wheel-story { cursor:pointer; outline:none; }
-.website-wheel-story path { transition:filter .18s,stroke-width .18s; }
-.website-wheel-story:hover path,.website-wheel-story.is-active path { filter:brightness(.88); stroke-width:5px; }
+.website-wheel-story path { transform-origin:240px 240px; transition:transform .18s,filter .18s,stroke-width .18s; }
+.website-wheel-story:hover path,.website-wheel-story:focus-visible path,.website-wheel-story.is-active path { transform:translate(var(--wheel-x),var(--wheel-y)) scale(1.015); filter:brightness(.96); stroke-width:4px; }
 .website-wheel-story foreignObject { overflow:visible; pointer-events:none; }
-.website-wheel-story .website-story-symbol { transition:transform .18s; }
-.website-wheel-story:hover .website-story-symbol,.website-wheel-story:focus-visible .website-story-symbol { transform:translateY(-1.5px) scale(1.04); }
+.website-wheel-story .website-story-symbol { transform:none; }
+@media (prefers-reduced-motion: reduce) { .website-wheel-story path { transform:none !important; } }
 .website-wheel-story:focus-visible { outline:none; }
 .website-wheel-story:focus-visible path { stroke:var(--website-navy); stroke-width:5px; }
 .website-wheel-center { position:absolute; inset:34.5%; border-radius:50%; display:flex; align-items:center; justify-content:center; }
